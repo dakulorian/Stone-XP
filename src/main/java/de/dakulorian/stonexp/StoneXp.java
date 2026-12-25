@@ -3,12 +3,15 @@ package de.dakulorian.stonexp;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Set;
 
@@ -48,11 +51,12 @@ public final class StoneXp implements ModInitializer {
         PlayerBlockBreakEvents.AFTER.register(
                 (Level level, Player player, BlockPos pos,
                  BlockState state, BlockEntity blockEntity) -> {
-                    if (!level.isClientSide()
+                    if (level instanceof ServerLevel serverLevel
                             && !player.isCreative()
                             && !player.isSpectator()
                             && XP_BLOCKS.contains(state.getBlock())) {
-                        player.giveExperiencePoints(XP_PER_BLOCK);
+                        // Spawn a real XP orb so Mending and other XP-orb mechanics work.
+                        ExperienceOrb.award(serverLevel, Vec3.atCenterOf(pos), XP_PER_BLOCK);
                     }
                 }
         );
