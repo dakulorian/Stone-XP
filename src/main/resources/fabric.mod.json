@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "stone_xp",
+  "version": "${version}",
+  "name": "Stone XP",
+  "description": "Grants vanilla experience for mining ordinary stone blocks and ores that normally give no XP.",
+  "authors": ["DakuLorian"],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "de.dakulorian.stonexp.StoneXp"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
