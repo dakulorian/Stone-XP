@@ -48,7 +48,10 @@ public final class StoneXp implements ModInitializer {
         PlayerBlockBreakEvents.AFTER.register(
                 (Level level, Player player, BlockPos pos,
                  BlockState state, BlockEntity blockEntity) -> {
-                    if (!level.isClientSide() && XP_BLOCKS.contains(state.getBlock())) {
+                    if (!level.isClientSide()
+                            && !player.isCreative()
+                            && !player.isSpectator()
+                            && XP_BLOCKS.contains(state.getBlock())) {
                         player.giveExperiencePoints(XP_PER_BLOCK);
                     }
                 }
